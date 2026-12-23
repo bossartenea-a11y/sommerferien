@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sommerferien 2027</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Wer kommt mit und wann passt es?">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071a33);--ink:light-dark(#0b2038,#eef5ff);--soft:light-dark(#4b6078,#a9bdd6);--sea:light-dark(#0a56b0,#0b3f82);--cell:light-dark(#e6eff9,#12305a);--line:light-dark(#c3d3e6,#29486f);--sun:#ffc21a;--busy:#c63d1b;--act:light-dark(#0a56b0,#8fc1ff);--onact:light-dark(#ffffff,#071a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Gabarito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:28px;line-height:1.1;font-weight:600}h3{font-size:20px;font-weight:600}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:8px 16px;background:var(--cell);cursor:pointer;font-weight:500}
+input,textarea{min-height:44px;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.go{background:var(--act);color:var(--onact)}button:disabled{opacity:.55;cursor:default}
+.soft{color:var(--soft)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sea);color:#fff;position:relative;overflow:hidden}
+header .w{position:relative;padding-block:28px 74px}
+header h1{font-size:clamp(34px,6vw,50px);line-height:1.05;font-weight:700}
+header p{max-width:25ch;margin-top:8px}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1.5px solid var(--line)}
+nav .w{display:flex;gap:4px}
+nav button{background:none;border-radius:0;padding:12px 4px;margin-right:20px;border-bottom:4px solid transparent;color:var(--soft)}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--sun)}
+</style>
+<header>
+  <svg viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <circle cx="1115" cy="158" r="66" fill="#ffc21a"/>
+    <path d="M0 160q75-26 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0V220H0z" fill="#3f8fe0"/>
+    <path d="M0 186q60-22 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V220H0z" fill="#8fc7f5"/>
+  </svg>
+  <div class="w"><h1>Sommerferien 2027</h1><p>Trag ein, wann du frei hast und wann du schon etwas vorhast.</p></div>
+</header>
+<nav><div class="w" role="tablist">
+  <button id="tab-me" role="tab" aria-controls="v-me">Meine Tage</button>
+  <button id="tab-all" role="tab" aria-controls="v-all">Wann passt es?</button>
+</div></nav>
+
+<style>
+main{padding-block:24px 48px}
+.who{display:grid;gap:12px;max-width:640px;margin-bottom:24px}
+.who button[aria-pressed=true]{background:var(--act);color:var(--onact)}
+.go3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px}.go3 button{padding:6px 4px}
+.go3 a{display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--cell);color:inherit;font-size:16px;font-weight:500;text-decoration:none}
+.go3 a[aria-current=true]{background:var(--act);color:var(--onact)}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 32px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;min-height:44px}
+.mh button{font-size:14px;padding:6px 12px}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.g span{font-size:13px;color:var(--soft)}
+.g button{padding:0;height:46px;border-radius:8px;line-height:1.1;touch-action:manipulation}
+.g button.f{background:var(--sun);color:#0b2038}
+.g button.b{background:var(--busy);color:#fff}
+.g button.s{outline:3px solid var(--ink);outline-offset:-3px}
+.g small{display:block;font-size:13px;font-weight:400}
+.bar{position:sticky;bottom:0;z-index:2;background:var(--bg);border-top:1.5px solid var(--line);margin-top:24px;padding-block:12px max(12px,env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+.br{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.br button{padding:6px 4px;border:3px solid transparent}
+.br button[aria-pressed=true]{border-color:var(--ink)}
+#br-f{background:var(--sun);color:#0b2038}#br-b{background:var(--busy);color:#fff}
+.sv{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.sv p{font-size:15px;line-height:1.3}
+.sv button{flex:none}
+.runs{list-style:none;margin:12px 0 0;padding:0;max-width:640px}
+.runs li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1.5px solid var(--line);padding:6px 0}
+.runs i{flex:none;width:14px;height:14px;border-radius:4px}.runs div{flex:1}
+</style>
+<main class="w">
+<section id="v-me" role="tabpanel" aria-labelledby="tab-me">
+  <div class="who">
+    <div id="pick" hidden><p class="soft">Schon eingetragen? Tippe auf deinen Namen.</p><div class="row" id="chips" style="margin-top:6px"></div></div>
+    <label for="name">Dein Name<input id="name" maxlength="30" autocomplete="given-name" placeholder="Vorname"></label>
+    <div role="group" aria-labelledby="gl"><span id="gl">Kommst du mit?</span><div class="go3"><button id="go-j">Ja</button><button id="go-v">Vielleicht</button><a id="go-n" href="https://youtu.be/dQw4w9WgXcQ" target="_blank" rel="noopener">Nein</a></div></div>
+    <p id="off" class="soft" hidden>Schade! Du musst keine Tage eintragen, nur noch speichern.</p>
+  </div>
+  <div class="months" id="cal-me"></div>
+  <div class="bar">
+    <div class="br" id="brs" role="group" aria-label="Was möchtest du markieren?">
+      <button id="br-f">Frei</button><button id="br-b">Etwas vor</button><button id="br-x">Leeren</button>
+    </div>
+    <label id="lw" for="what" hidden><span id="wl"></span><input id="what" maxlength="60" placeholder="Was hast du vor? (freiwillig)"></label>
+    <div class="sv"><p id="msg" role="status"></p><button class="go" id="save" disabled>Speichern</button></div>
+  </div>
+  <div id="mine" hidden style="margin-top:24px"><h2>Deine Einträge</h2><ul class="runs" id="runs"></ul></div>
+</section>
+
+<style>
+#v-all{display:grid;gap:40px}#v-all>*{grid-column:1/-1}
+.rs{margin:12px 0 0;max-width:760px}.rs div{display:grid;grid-template-columns:2.2em minmax(96px,140px) 1fr;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1.5px solid var(--line)}.rs b{font-size:26px;line-height:1;font-weight:600}.rs dt{font-weight:500}.rs dd{margin:0}
+.tr em{position:absolute;inset:0;padding-left:8px;font-style:normal;font-size:14px;line-height:26px;color:var(--soft)}
+.len{display:flex;gap:8px;align-items:center;margin-top:12px}.len output{min-width:5.5em;text-align:center;font-weight:600}
+.len button{width:44px;padding:0;font-size:20px}
+.best{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:18px;max-width:760px}
+.best b{font-size:22px;font-weight:600;line-height:1.2}.best .t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
+.m{height:14px;border-radius:7px;background:var(--cell);overflow:hidden;margin:6px 0}.m i{display:block;height:100%;background:var(--sun)}
+#cal-all .g button{background:color-mix(in srgb,var(--sun) var(--p,0%),var(--cell))}
+#cal-all .g button.d{color:#0b2038}
+#day{margin-top:16px;padding:14px 16px;background:var(--cell);border-radius:12px}
+.pp{display:grid;grid-template-columns:minmax(80px,150px) 1fr 44px;gap:10px;align-items:center;min-height:48px}
+.tr{position:relative;height:26px;background:var(--cell);border-radius:6px;overflow:hidden}
+.tr i{position:absolute;top:0;bottom:0}.i-f{background:var(--sun)}.i-b{background:var(--busy)}
+.ax{position:relative;height:22px;font-size:13px;color:var(--soft)}.ax span{position:absolute}
+.pp button{padding:0;font-size:20px;background:none}.pp button.y{grid-column:1/-1;background:var(--busy);color:#fff;font-size:16px}
+.pp b{font-weight:500;overflow:hidden;text-overflow:ellipsis}
+</style>
+<section id="v-all" role="tabpanel" aria-labelledby="tab-all" hidden>
+  <p id="none">Verbindung wird aufgebaut.</p>
+  <div class="has"><h2>Wer kommt mit?</h2><dl class="rs" id="rsvp"></dl></div>
+  <div class="has act"><h2>Beste Zeiträume</h2>
+    <div class="len"><span>Wie lange?</span><button id="lm" aria-label="Ein Tag weniger">-</button><output id="ln"></output><button id="lp" aria-label="Ein Tag mehr">+</button></div>
+    <ol class="best" id="best"></ol></div>
+  <div class="has act"><h2>Wer kann an welchem Tag?</h2><p class="soft" style="margin-top:6px">Die kleine Zahl zeigt, wie viele frei haben. Tippe auf einen Tag für die Namen.</p>
+    <div id="day" role="status" hidden></div>
+    <div class="months" id="cal-all" style="margin-top:16px"></div></div>
+  <div class="has"><h2>Alle auf einen Blick</h2><p class="soft" style="margin:6px 0 12px">Gelb heisst frei, rot heisst etwas vor. Der Rest ist noch offen.</p><div id="ppl"></div></div>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),Y=2027,M=[5,6,7,8],MN=['Juni','Juli','August','September'],WD=['Mo','Di','Mi','Do','Fr','Sa','So'];
+const days=[];M.forEach((m,k)=>{for(let d=1;d<=new Date(Y,m+1,0).getDate();d++)days.push({m:k,d,w:(new Date(Y,m,d).getDay()+6)%7})});
+const N=days.length,E='.'.repeat(N);
+const lab=i=>days[i].d+'. '+MN[days[i].m];
+const span=(a,b)=>a===b?lab(a):(days[a].m===days[b].m?days[a].d+'.':lab(a))+' bis '+lab(b);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const clean=(o)=>{const p={name:String(o?.name??'').trim().slice(0,30),d:/^[fb.]+$/.test(o?.d)&&o.d.length===N?o.d:E,t:{},go:['j','v','n'].includes(o?.go)?o.go:''};for(const[k,v]of Object.entries(o?.t||{}))if(p.d[k]==='b'&&typeof v==='string'&&v)p.t[k]=v.slice(0,60);return p};
+const runs=p=>{const r=[];for(let i=0;i<N;i++){const c=p.d[i],t=p.t[i]||'',l=r[r.length-1];if(c==='.')continue;if(l&&l.b===i-1&&l.c===c&&l.t===t)l.b=i;else r.push({a:i,b:i,c,t})}return r};
+const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const ls={get(){try{return JSON.parse(localStorage.getItem('ferien27'))||{}}catch{return{}}},set(v){try{localStorage.setItem('ferien27',JSON.stringify(v))}catch{}}};
+
+const DB='https://sommerferien-2027-default-rtdb.europe-west1.firebasedatabase.app'.replace(/\/+$/,'');
+const base=()=>DB+'/g/'+code+'/people';
+const put=async(id,v)=>{const a=await fetch(base()+'/'+id+'.json',{method:v?'PUT':'DELETE',body:v?JSON.stringify(v):undefined});if(!a.ok)throw Error(a.status)};
+const WHY={wait:'Verbindung wird aufgebaut.',off:'Keine Verbindung. Deine Eingaben bleiben auf diesem Gerät erhalten.',link:'Dieser Link ist unvollständig. Öffne den ganzen Link aus eurem Gruppenchat.',setup:'Die Datenbank ist noch nicht eingerichtet.'};
+let people={},drafts={},cur='',view='me',len=7,brush='f',start=null,last=null,mode='wait',loaded=false,sel=null,saving=false,note='',kill=null;
+
+const me=()=>drafts[cur]||people[cur]||{name:'',d:E,t:{},go:''};
+const keep=()=>ls.set({drafts,cur,len,code});
+const edit=fn=>{const p=structuredClone(me());fn(p);drafts[cur]=p;note='';keep();drawMe()};
+
+/* Kalender, einmal gebaut, danach nur aktualisiert */
+const build=(host,click,whole)=>{const cells=[];MN.forEach((n,k)=>{const box=el('div'),h=el('div','mh');h.append(el('h3','',n));
+  if(whole){const b=el('button','','Ganzer Monat');b.setAttribute('aria-label',n+' ganz markieren');b.onclick=()=>whole(k);h.append(b)}
+  const g=el('div','g');WD.forEach(w=>g.append(el('span','',w)));
+  days.forEach((d,i)=>{if(d.m!==k)return;const b=el('button','',d.d);if(d.d===1)b.style.gridColumnStart=d.w+1;b.onclick=()=>click(i);cells[i]=b;g.append(b)});
+  box.append(h,g);host.append(box)});return cells};
+const mark=(a,b)=>{const c=brush==='x'?'.':brush;edit(p=>{const s=[...p.d];for(let i=a;i<=b;i++){s[i]=c;delete p.t[i]}p.d=s.join('')});last=c==='b'?{a,b}:null;$('what').value='';drawMe()};
+const cMe=build($('cal-me'),i=>{if(start===null){start=i;last=null;drawMe()}else{const a=Math.min(start,i),b=Math.max(start,i);start=null;mark(a,b)}},
+  k=>{start=null;const a=days.findIndex(d=>d.m===k);let b=a;while(b+1<N&&days[b+1].m===k)b++;mark(a,b)});
+const cAll=build($('cal-all'),i=>{sel=sel===i?null:i;drawAll();if(sel!==null)$('day').scrollIntoView({block:'nearest'})});
+
+function drawMe(){
+  const p=me(),list=Object.entries(people).sort((x,y)=>x[1].name.localeCompare(y[1].name,'de'));
+  $('pick').hidden=!list.length;
+  $('chips').replaceChildren(...list.map(([id,q])=>{const b=el('button','',q.name);b.setAttribute('aria-pressed',id===cur);b.onclick=()=>go(id);return b}),
+    ...(people[cur]?[(()=>{const b=el('button','','Neue Person');b.onclick=()=>go(newId());return b})()]:[]));
+  if(document.activeElement!==$('name'))$('name').value=p.name;
+  cMe.forEach((b,i)=>{const c=p.d[i];b.className=(c==='.'?'':c)+(start===i?' s':'');b.setAttribute('aria-label',lab(i)+(c==='f'?', frei':c==='b'?', etwas vor'+(p.t[i]?': '+p.t[i]:''):''))});
+  for(const k of'jv')$('go-'+k).setAttribute('aria-pressed',p.go===k);
+  const no=p.go==='n';$('go-n').setAttribute('aria-current',no);$('off').hidden=!no;$('cal-me').hidden=$('brs').hidden=no;
+  for(const k of'fbx')$('br-'+k).setAttribute('aria-pressed',brush===k);
+  $('lw').hidden=no||!last;if(last)$('wl').textContent=span(last.a,last.b);
+  const r=runs(p);$('mine').hidden=no||!r.length;
+  $('runs').replaceChildren(...r.map(x=>{const li=el('li'),i=el('i','i-'+x.c),t=el('div','',span(x.a,x.b)+(x.c==='f'?', frei':x.t?', '+x.t:', etwas vor'));li.append(i,t);
+    if(x.c==='b'){const e=el('button','','Text');e.setAttribute('aria-label','Text ändern: '+span(x.a,x.b));e.onclick=()=>{last={a:x.a,b:x.b};$('what').value=x.t;drawMe();$('what').focus()};li.append(e)}
+    const d=el('button','','Entfernen');d.setAttribute('aria-label','Entfernen: '+span(x.a,x.b));d.onclick=()=>{last=null;edit(q=>{const s=[...q.d];for(let i=x.a;i<=x.b;i++){s[i]='.';delete q.t[i]}q.d=s.join('')})};li.append(d);return li}));
+  const dirty=!!drafts[cur],s=$('save');
+  s.textContent=saving?'Speichert':'Speichern';
+  s.disabled=saving||mode!=='write'||!dirty;
+  $('msg').textContent=note||(start!==null?`Ab ${lab(start)}. Tippe jetzt auf den letzten Tag.`:mode!=='write'?WHY[mode]:dirty?'Noch nicht gespeichert.':people[cur]?'Gespeichert.':'Tippe auf den ersten und dann auf den letzten Tag.');
+}
+function go(id){cur=id;start=null;last=null;note='';keep();$('name').value=me().name;drawMe()}
+
+function windows(ps){
+  const g=[];for(let a=0;a+len<=N;a++){const ok=ps.filter(p=>!/[b.]/.test(p.d.slice(a,a+len)));if(!ok.length)continue;const key=ok.map(p=>p.id).join(),l=g[g.length-1];
+    if(l&&l.key===key&&l.z===a-1){l.z=a}else g.push({a,z:a,key,ok})}
+  g.sort((x,y)=>y.ok.length-x.ok.length||(y.z-y.a)-(x.z-x.a)||x.a-y.a);
+  const out=[];for(const x of g){x.b=x.z+len-1;if(out.length<5&&!out.some(o=>Math.min(x.b,o.b)-Math.max(x.a,o.a)+1>(x.b-x.a+1)*.65))out.push(x)}return out}
+function drawAll(){
+  const all=Object.entries(people).map(([id,p])=>({id,...p})).sort((a,b)=>a.name.localeCompare(b.name,'de')),ps=all.filter(p=>p.go!=='n'),n=ps.length;
+  document.querySelectorAll('.has').forEach(e=>e.hidden=!all.length||(!n&&e.classList.contains('act')));$('none').hidden=!!all.length;
+  $('none').textContent=loaded?'Noch niemand hat etwas eingetragen. Sobald die ersten Tage gespeichert sind, siehst du hier, wann es passt.':WHY[mode]||'';
+  if(!all.length)return;
+  $('rsvp').replaceChildren(...[['j','Dabei'],['v','Vielleicht'],['n','Nicht dabei'],['','Noch offen']].flatMap(([k,l])=>{const q=all.filter(p=>(p.go||'')===k);if(!q.length&&k==='')return[];const d=el('div');d.append(el('b','',q.length),el('dt','',l),el('dd','',q.map(p=>p.name).join(', ')));return[d]}));
+  $('ln').textContent=len+' Tage';$('lm').disabled=len<=2;$('lp').disabled=len>=21;
+  const w=windows(ps);
+  $('best').replaceChildren(...(w.length?w.map(x=>{const li=el('li'),t=el('div','t'),m=el('div','m'),i=el('i');i.style.width=x.ok.length/n*100+'%';m.append(i);
+    t.append(el('b','',span(x.a,x.b)),el('span','',x.ok.length===n?(n===1?'1 Person kann':`Alle ${n} können`):`${x.ok.length} von ${n} können`));li.append(t,m);
+    const mi=ps.filter(p=>!x.ok.includes(p)).map(p=>{let why='';for(let k=x.a;k<=x.b;k++)if(p.d[k]==='b'){why=p.t[k]||'etwas vor';break}return p.name+' ('+(why||'noch offen')+')'});
+    if(mi.length)li.append(el('p','soft','Fehlt: '+mi.join(', ')));
+    if(x.b-x.a+1>len)li.append(el('p','soft',`${len} Tage, frei wählbar in diesem Zeitraum`));return li}):[el('li','',`Bisher hat niemand ${len} Tage am Stück frei. Versuch es mit weniger Tagen.`)]));
+  cAll.forEach((b,i)=>{const c=ps.filter(p=>p.d[i]==='f').length,f=n?c/n:0;b.replaceChildren(String(days[i].d),el('small','',c||''));b.style.setProperty('--p',c?12+f*88+'%':'0%');b.className=(f>=.5?'d':'')+(sel===i?' s':'');b.setAttribute('aria-label',`${lab(i)}, ${c} von ${n} frei`)});
+  const D=$('day');D.hidden=sel===null;
+  if(sel!==null){const by=c=>ps.filter(p=>p.d[sel]===c).map(p=>p.name+(p.t[sel]?' ('+p.t[sel]+')':'')).join(', ')||'niemand';D.replaceChildren(el('h3','',lab(sel)),el('p','','Frei: '+by('f')),el('p','','Etwas vor: '+by('b')),el('p','','Noch offen: '+by('.')))}
+  const ax=el('div','pp'),at=el('div','ax');MN.forEach((m,k)=>{const s=el('span','',m.slice(0,4).replace('Augu','Aug'));s.style.left=days.findIndex(d=>d.m===k)/N*100+'%';at.append(s)});ax.append(el('span'),at);ax.style.minHeight=0;
+  $('ppl').replaceChildren(ax,...all.map(p=>{const r=el('div','pp'),t=el('div','tr');if(p.go==='n')t.append(el('em','','kommt nicht mit'));else for(const x of runs(p)){const i=el('i','i-'+x.c);i.style.left=x.a/N*100+'%';i.style.width=(x.b-x.a+1)/N*100+'%';i.title=span(x.a,x.b)+(x.t?', '+x.t:'');t.append(i)}
+    r.append(el('b','',p.name),t);
+    if(mode==='write'){const b=el('button','','×');b.setAttribute('aria-label',p.name+' löschen');b.onclick=()=>{kill=kill===p.id?null:p.id;drawAll()};r.append(b);
+      if(kill===p.id){const y=el('button','y',`Eintrag von ${p.name} endgültig löschen`);y.onclick=async()=>{kill=null;try{await put(p.id,null);delete drafts[p.id];keep()}catch{y.textContent='Löschen hat nicht geklappt'}};r.append(y)}}
+    return r}));
+}
+function show(v){view=v;for(const k of['me','all']){$('v-'+k).hidden=k!==v;$('tab-'+k).setAttribute('aria-selected',k===v)}v==='me'?drawMe():drawAll()}
+const redraw=()=>view==='me'?drawMe():drawAll();
+const same=(n,not)=>Object.entries(people).find(([id,p])=>id!==not&&p.name.toLowerCase()===n.toLowerCase());
+
+/* Nein ist ein echter Link: Er merkt sich die Absage und öffnet das Video */
+for(const k of'jvn')$('go-'+k).onclick=()=>{start=null;last=null;edit(p=>{p.go=k})};
+for(const k of'fbx')$('br-'+k).onclick=()=>{brush=k;last=null;drawMe()};
+for(const k of['me','all'])$('tab-'+k).onclick=()=>{show(k);scrollTo(0,Math.min(scrollY,document.querySelector('header').offsetHeight))};
+$('name').oninput=e=>edit(p=>p.name=e.target.value);
+$('what').oninput=e=>{if(!last)return;const v=e.target.value;edit(p=>{for(let i=last.a;i<=last.b;i++)if(v.trim())p.t[i]=v;else delete p.t[i]})};
+$('lm').onclick=()=>{len--;keep();drawAll()};$('lp').onclick=()=>{len++;keep();drawAll()};
+$('save').onclick=async()=>{
+  const id=cur,raw=drafts[id],p=clean(me());
+  if(!p.name){note='Bitte trag zuerst deinen Namen ein.';drawMe();$('name').focus();return}
+  if(!p.go){note='Bitte wähle noch, ob du mitkommst.';drawMe();$('go-j').focus();return}
+  if(same(p.name,id)){note=`${p.name} gibt es schon. Tippe oben auf den Namen oder ergänze deinen Nachnamen.`;drawMe();return}
+  saving=true;note='';drawMe();
+  try{await put(id,p);people[id]=p;if(drafts[id]===raw)delete drafts[id];keep();note=''}
+  catch{note='Speichern hat nicht geklappt. Bitte versuch es nochmals.'}
+  saving=false;drawMe()};
+/* Gemeinsame Datenbank: Firebase Realtime Database über ihre REST-Schnittstelle.
+   Der Gruppencode steht nur im geteilten Link (nach dem #), nicht in dieser Datei. */
+function connect(){
+  if(!/^https:\/\//.test(DB)){mode='setup';redraw();return}
+  if(!code){mode='link';redraw();return}
+  let raw={},es,retry;
+  const slow=setTimeout(()=>{if(mode==='wait'){mode='off';redraw()}},12000);
+  const take=()=>{const n={};for(const[id,v]of Object.entries(raw||{})){const p=clean(v);if(p.name)n[id]=p}people=n;loaded=true;mode='write';clearTimeout(slow);redraw()};
+  const onData=e=>{const{path,data}=JSON.parse(e.data),k=path.split('/').filter(Boolean);
+    const one=(ks,v)=>{if(!ks.length){raw=v||{};return}let o=raw;for(const x of ks.slice(0,-1))o=o[x]??={};const l=ks[ks.length-1];if(v===null)delete o[l];else o[l]=v};
+    if(e.type==='patch')for(const[x,v]of Object.entries(data))one([...k,...x.split('/')],v);else one(k,data);take()};
+  const open=()=>{es=new EventSource(base()+'.json');es.addEventListener('put',onData);es.addEventListener('patch',onData);
+    es.addEventListener('cancel',()=>{es.close();mode='link';redraw()});
+    es.onerror=async()=>{if(es.readyState!==2)return;let st=0;try{st=(await fetch(base()+'.json?shallow=true')).status}catch{}
+      mode=st===401||st===403?'link':'off';redraw();if(mode==='off'){clearTimeout(retry);retry=setTimeout(open,8000)}}};
+  open();
+}
+const s0=ls.get();drafts=s0.drafts||{};cur=s0.cur||newId();len=s0.len||7;
+const h=location.hash.slice(1);let code=/^[\w-]{8,60}$/.test(h)?h:s0.code||'';
+if(code){keep();if(h!==code)history.replaceState(null,'','#'+code)}
+addEventListener('hashchange',()=>location.reload());
+show('me');connect();
+}
+</script>
+</body>
+</html>
