@@ -15,9 +15,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Gabarito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h2{font-size:28px;line-height:1.1;font-weight:600}h3{font-size:20px;font-weight:600}
 .w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
-button,input,textarea{font:inherit;font-size:16px;color:inherit}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
 button{min-height:44px;border:0;border-radius:10px;padding:8px 16px;background:var(--cell);cursor:pointer;font-weight:500}
-input,textarea{min-height:44px;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+input,textarea,select{min-height:44px;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
 :focus-visible{outline:3px solid var(--act);outline-offset:2px}
 .go{background:var(--act);color:var(--onact)}button:disabled{opacity:.55;cursor:default}
 .soft{color:var(--soft)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -85,6 +85,7 @@ main{padding-block:24px 48px}
     <div id="pick" hidden><p class="soft">Schon eingetragen? Tippe auf deinen Namen.</p><div class="row" id="chips" style="margin-top:6px"></div></div>
     <label for="name">Dein Name<input id="name" maxlength="30" autocomplete="given-name" placeholder="Vorname"></label>
     <div role="group" aria-labelledby="gl"><span id="gl">Kommst du mit?</span><div class="go3"><button id="go-j">Ja</button><button id="go-v">Vielleicht</button><a id="go-n" href="https://youtu.be/dQw4w9WgXcQ" target="_blank" rel="noopener">Nein</a></div></div>
+    <label for="wish" id="ww">Wie viele Tage möchtest du in die Ferien?<select id="wish"><option value="0">Ist mir egal</option></select></label>
     <p id="off" class="soft" hidden>Schade! Du musst keine Tage eintragen, nur noch speichern.</p>
   </div>
   <div class="months" id="cal-me"></div>
@@ -102,7 +103,7 @@ main{padding-block:24px 48px}
 #v-all{display:grid;gap:40px}#v-all>*{grid-column:1/-1}
 .rs{margin:12px 0 0;max-width:760px}.rs div{display:grid;grid-template-columns:2.2em minmax(96px,140px) 1fr;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1.5px solid var(--line)}.rs b{font-size:26px;line-height:1;font-weight:600}.rs dt{font-weight:500}.rs dd{margin:0}
 .tr em{position:absolute;inset:0;padding-left:8px;font-style:normal;font-size:14px;line-height:26px;color:var(--soft)}
-.len{display:flex;gap:8px;align-items:center;margin-top:12px}.len output{min-width:5.5em;text-align:center;font-weight:600}
+.len{display:flex;gap:8px;align-items:center;margin-top:12px}#wishes button[aria-pressed=true]{background:var(--act);color:var(--onact)}.len output{min-width:5.5em;text-align:center;font-weight:600}
 .len button{width:44px;padding:0;font-size:20px}
 .best{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:18px;max-width:760px}
 .best b{font-size:22px;font-weight:600;line-height:1.2}.best .t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
@@ -122,6 +123,7 @@ main{padding-block:24px 48px}
   <div class="has"><h2>Wer kommt mit?</h2><dl class="rs" id="rsvp"></dl></div>
   <div class="has act"><h2>Beste Zeiträume</h2>
     <div class="len"><span>Wie lange?</span><button id="lm" aria-label="Ein Tag weniger">-</button><output id="ln"></output><button id="lp" aria-label="Ein Tag mehr">+</button></div>
+    <p class="soft" id="wt" style="margin-top:14px"></p><div class="row" id="wishes" style="margin-top:6px"></div>
     <ol class="best" id="best"></ol></div>
   <div class="has act"><h2>Wer kann an welchem Tag?</h2><p class="soft" style="margin-top:6px">Die kleine Zahl zeigt, wie viele frei haben. Tippe auf einen Tag für die Namen.</p>
     <div id="day" role="status" hidden></div>
@@ -138,19 +140,21 @@ const N=days.length,E='.'.repeat(N);
 const lab=i=>days[i].d+'. '+MN[days[i].m];
 const span=(a,b)=>a===b?lab(a):(days[a].m===days[b].m?days[a].d+'.':lab(a))+' bis '+lab(b);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const clean=(o)=>{const p={name:String(o?.name??'').trim().slice(0,30),d:/^[fb.]+$/.test(o?.d)&&o.d.length===N?o.d:E,t:{},go:['j','v','n'].includes(o?.go)?o.go:''};for(const[k,v]of Object.entries(o?.t||{}))if(p.d[k]==='b'&&typeof v==='string'&&v)p.t[k]=v.slice(0,60);return p};
+const clean=(o)=>{const p={name:String(o?.name??'').trim().slice(0,30),d:/^[fb.]+$/.test(o?.d)&&o.d.length===N?o.d:E,t:{},go:['j','v','n'].includes(o?.go)?o.go:''};const w=+(o?.len??o?.t?.len);p.len=Number.isInteger(w)&&w>=2&&w<=21?w:0;for(const[k,v]of Object.entries(o?.t||{}))if(p.d[k]==='b'&&typeof v==='string'&&v)p.t[k]=v.slice(0,60);return p};
 const runs=p=>{const r=[];for(let i=0;i<N;i++){const c=p.d[i],t=p.t[i]||'',l=r[r.length-1];if(c==='.')continue;if(l&&l.b===i-1&&l.c===c&&l.t===t)l.b=i;else r.push({a:i,b:i,c,t})}return r};
 const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const ls={get(){try{return JSON.parse(localStorage.getItem('ferien27'))||{}}catch{return{}}},set(v){try{localStorage.setItem('ferien27',JSON.stringify(v))}catch{}}};
 
 const DB='https://sommerferien-2027-default-rtdb.europe-west1.firebasedatabase.app'.replace(/\/+$/,'');
 const base=()=>DB+'/g/'+code+'/people';
-const put=async(id,v)=>{const a=await fetch(base()+'/'+id+'.json',{method:v?'PUT':'DELETE',body:v?JSON.stringify(v):undefined});if(!a.ok)throw Error(a.status)};
+const put=async(id,v)=>{const a=await fetch(base()+'/'+id+'.json',{method:v?'PUT':'DELETE',body:v?JSON.stringify(toDb(v)):undefined});if(!a.ok)throw Error(a.status)};
+/* Die Wunschdauer liegt als t.len in der Datenbank, damit die Firebase-Regeln gleich bleiben */
+const toDb=p=>({name:p.name,d:p.d,go:p.go,t:{...p.t,...(p.len?{len:String(p.len)}:{})}});
 const WHY={wait:'Verbindung wird aufgebaut.',off:'Keine Verbindung. Deine Eingaben bleiben auf diesem Gerät erhalten.',link:'Dieser Link ist unvollständig. Öffne den ganzen Link aus eurem Gruppenchat.',setup:'Die Datenbank ist noch nicht eingerichtet.'};
-let people={},drafts={},cur='',view='me',len=7,brush='f',start=null,last=null,mode='wait',loaded=false,sel=null,saving=false,note='',kill=null;
+let people={},drafts={},cur='',view='me',len=7,pick=0,brush='f',start=null,last=null,mode='wait',loaded=false,sel=null,saving=false,note='',kill=null;
 
-const me=()=>drafts[cur]||people[cur]||{name:'',d:E,t:{},go:''};
-const keep=()=>ls.set({drafts,cur,len,code});
+const me=()=>drafts[cur]||people[cur]||{name:'',d:E,t:{},go:'',len:0};
+const keep=()=>ls.set({drafts,cur,pick,code});
 const edit=fn=>{const p=structuredClone(me());fn(p);drafts[cur]=p;note='';keep();drawMe()};
 
 /* Kalender, einmal gebaut, danach nur aktualisiert */
@@ -172,7 +176,7 @@ function drawMe(){
   if(document.activeElement!==$('name'))$('name').value=p.name;
   cMe.forEach((b,i)=>{const c=p.d[i];b.className=(c==='.'?'':c)+(start===i?' s':'');b.setAttribute('aria-label',lab(i)+(c==='f'?', frei':c==='b'?', etwas vor'+(p.t[i]?': '+p.t[i]:''):''))});
   for(const k of'jv')$('go-'+k).setAttribute('aria-pressed',p.go===k);
-  const no=p.go==='n';$('go-n').setAttribute('aria-current',no);$('off').hidden=!no;$('cal-me').hidden=$('brs').hidden=no;
+  const no=p.go==='n';$('go-n').setAttribute('aria-current',no);$('off').hidden=!no;$('ww').hidden=no;$('wish').value=p.len||0;$('cal-me').hidden=$('brs').hidden=no;
   for(const k of'fbx')$('br-'+k).setAttribute('aria-pressed',brush===k);
   $('lw').hidden=no||!last;if(last)$('wl').textContent=span(last.a,last.b);
   const r=runs(p);$('mine').hidden=no||!r.length;
@@ -197,6 +201,9 @@ function drawAll(){
   $('none').textContent=loaded?'Noch niemand hat etwas eingetragen. Sobald die ersten Tage gespeichert sind, siehst du hier, wann es passt.':WHY[mode]||'';
   if(!all.length)return;
   $('rsvp').replaceChildren(...[['j','Dabei'],['v','Vielleicht'],['n','Nicht dabei'],['','Noch offen']].flatMap(([k,l])=>{const q=all.filter(p=>(p.go||'')===k);if(!q.length&&k==='')return[];const d=el('div');d.append(el('b','',q.length),el('dt','',l),el('dd','',q.map(p=>p.name).join(', ')));return[d]}));
+  const ws=ps.map(p=>p.len).filter(Boolean).sort((a,b)=>a-b),eg=n-ws.length;len=pick||ws[(ws.length-1)>>1]||7;
+  $('wt').textContent=ws.length?'Gewünschte Dauer'+(eg?` (${eg} egal oder keine Angabe)`:'')+'. Tippe eine an:':'Noch niemand hat eine Wunschdauer angegeben.';
+  $('wishes').replaceChildren(...[...new Set(ws)].map(k=>{const c=ws.filter(x=>x===k).length,b=el('button','',`${k} Tage: ${c} ${c===1?'Person':'Leute'}`);b.setAttribute('aria-pressed',k===len);b.title=ps.filter(p=>p.len===k).map(p=>p.name).join(', ');b.onclick=()=>{pick=k;keep();drawAll()};return b}));
   $('ln').textContent=len+' Tage';$('lm').disabled=len<=2;$('lp').disabled=len>=21;
   const w=windows(ps);
   $('best').replaceChildren(...(w.length?w.map(x=>{const li=el('li'),t=el('div','t'),m=el('div','m'),i=el('i');i.style.width=x.ok.length/n*100+'%';m.append(i);
@@ -222,9 +229,11 @@ const same=(n,not)=>Object.entries(people).find(([id,p])=>id!==not&&p.name.toLow
 for(const k of'jvn')$('go-'+k).onclick=()=>{start=null;last=null;edit(p=>{p.go=k})};
 for(const k of'fbx')$('br-'+k).onclick=()=>{brush=k;last=null;drawMe()};
 for(const k of['me','all'])$('tab-'+k).onclick=()=>{show(k);scrollTo(0,Math.min(scrollY,document.querySelector('header').offsetHeight))};
+for(let i=2;i<=21;i++)$('wish').append(new Option(i+' Tage',i));
+$('wish').onchange=e=>edit(p=>{p.len=+e.target.value});
 $('name').oninput=e=>edit(p=>p.name=e.target.value);
 $('what').oninput=e=>{if(!last)return;const v=e.target.value;edit(p=>{for(let i=last.a;i<=last.b;i++)if(v.trim())p.t[i]=v;else delete p.t[i]})};
-$('lm').onclick=()=>{len--;keep();drawAll()};$('lp').onclick=()=>{len++;keep();drawAll()};
+$('lm').onclick=()=>{pick=len-1;keep();drawAll()};$('lp').onclick=()=>{pick=len+1;keep();drawAll()};
 $('save').onclick=async()=>{
   const id=cur,raw=drafts[id],p=clean(me());
   if(!p.name){note='Bitte trag zuerst deinen Namen ein.';drawMe();$('name').focus();return}
@@ -251,7 +260,7 @@ function connect(){
       mode=st===401||st===403?'link':'off';redraw();if(mode==='off'){clearTimeout(retry);retry=setTimeout(open,8000)}}};
   open();
 }
-const s0=ls.get();drafts=s0.drafts||{};cur=s0.cur||newId();len=s0.len||7;
+const s0=ls.get();drafts=s0.drafts||{};cur=s0.cur||newId();pick=s0.pick||0;
 const h=location.hash.slice(1);let code=/^[\w-]{8,60}$/.test(h)?h:s0.code||'';
 if(code){keep();if(h!==code)history.replaceState(null,'','#'+code)}
 addEventListener('hashchange',()=>location.reload());
